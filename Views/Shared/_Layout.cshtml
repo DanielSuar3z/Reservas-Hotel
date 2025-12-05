@@ -1,0 +1,94 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página</title>
+    <link rel="stylesheet" href="~/css/Inicio.css">
+</head>
+<body>
+    <!-- Barra lateral izquierda -->
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="@Url.Action("Index","App")">➤Inicio</a></li>
+                @if (User.IsInRole("1") || User.IsInRole("3")){
+                    <li>
+                        <a href="#">➤Gestionar Establecimiento</a>
+                        <ul>
+                            @if (User.IsInRole("1"))
+                            {
+                                <li><a href="@Url.Action("EditarEstablecimiento","Establecimiento")">↳Editar Establecimiento</a></li>
+                            }
+                            <li>
+                                <a href="#">↳Gestionar Recursos y Servicios</a>
+                                <ul>
+                                    <li><a href="@Url.Action("ServicioRecurso","ServicioRecurso")">↳Ver, Agregar y Buscar</a></li>
+                                    <li><a href="@Url.Action("AsignarUsuarioServicio","ServicioRecurso")">↳Asignar Servicio a Trabajadores</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                }
+                @if (User.IsInRole("1") || User.IsInRole("3")){
+                    <li>
+                        <a herf="#">➤Gestionar Personal</a>
+                        <ul>
+                            <li><a href="@Url.Action("VerUsuarios","CrearUsuario")">↳Ver Usuarios</a></li>
+                            <li><a href="@Url.Action("CrearUsuario","CrearUsuario")">↳Crear Usuario</a></li>
+                            <li>
+                                <a href="#">↳Agendas</a>
+                                <ul>
+                                    <li><a href="@Url.Action("Agenda","Agenda")">↳Asignar Agendas</a></li>
+                                    <li><a href="@Url.Action("VerAgenda","VerAgenda")">↳Ver Agendas</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="@Url.Action("PermisoRol","PermisoRol")">↳Roles y Permisos</a></li>
+                        </ul>
+                    </li>
+                }
+                
+                <li>
+                    <a herf="#">➤Gestionar Reservas</a>
+                    <ul>
+                        <li><a href="@Url.Action("CrearReserva","Reservas")">↳Crear Reserva</a></li>
+                        @if (User.IsInRole("1") || User.IsInRole("3")){
+                            <li><a href="@Url.Action("CitasPendientes","CitasPendientes")">↳Ver Reservas Pendientes</a></li>
+                        }
+                        <li><a href="@Url.Action("Historiales","Historiales")">↳Ver Historiales</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <!-- Contenido principal -->
+    <main class="content">
+        <!-- Bienvenida -->
+        <div class="welcome-message">
+            @RenderBody()
+        </div>
+    </main>
+    <script>
+        // Obtén el botón del usuario y las opciones de usuario
+        const userButton = document.getElementById('user-button');
+        const userOptions = document.getElementById('user-options');
+
+        // Agrega un evento clic al botón del usuario
+        userButton.addEventListener('click', function () {
+            // Alternar la visibilidad de las opciones de usuario
+            userOptions.classList.toggle('visible');
+        });
+
+        // Agrega un evento clic al documento para cerrar las opciones si se hace clic en cualquier otro lugar
+        document.addEventListener('click', function (event) {
+            if (event.target !== userButton) {
+                userOptions.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>

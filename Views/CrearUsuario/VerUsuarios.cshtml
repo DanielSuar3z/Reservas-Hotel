@@ -1,0 +1,118 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USUARIOS REGISTRADOS</title>
+    <link rel="stylesheet" href="~/css/CrearUsuario.css">
+</head>
+<body>
+    <section class="search-section">
+        <label for="buscar-usuario">Buscar Usuario por Identificador</label>
+        <input type="text" id="buscar-usuario" name="buscarusuario">
+        <button type="button" id="buscar-btn"> <img src="/css/lupa.png" height="25" width="25" /></button>
+    </section>
+
+    <!-- Tabla de usuarios registrados -->
+    <section class="user-table">
+        <h3>Usuario Registrado</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre Usuario</th>
+                        <th>Primer Nombre</th>
+                        <th>Segundo Nombre</th>
+                        <th>Tipo Documento</th>
+                        <th>Número Documento</th>
+                        <th>Primer Apellido</th>
+                        <th>Segundo Apellido</th>
+                        <th>Fecha Nacimiento</th>
+                        <th>Teléfono</th>
+                        <th>Género</th>
+                        <th>Correo</th>
+                        <th>Contraseña</th>
+                        <th>Estado</th>
+                        <th>Editar</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (UsuarioModel i in ViewBag.mostraruser)
+                    {
+                        <tr id="@i.Persona.Id">
+                            <td>@i.Nombre</td>
+                            <td>@i.Persona.Nombre1</td>
+                            <td>@i.Persona.Nombre2</td>
+                            <td>@i.Persona.Fktipodoc</td>
+                            <td>@i.Persona.Id</td>
+                            <td>@i.Persona.Apellido1</td>
+                            <td>@i.Persona.Apellido2</td>
+                            <td>@i.Persona.Fechanacimiento.Substring(0,10)</td>
+                            <td>@i.Persona.Telefono</td>
+                            <td>@i.Persona.Fkgenero</td>
+                            <td>@i.Correo</td>
+                            <td>@i.Contrasenia</td>
+                            <td>
+                                @if (@i.Estado)
+                                {
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                }
+                                else
+                                {
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                }
+                            </td>
+                            <td>
+                                <button type="button"> <img src="/css/lapiz.png" height="25" width="25" /></button>
+                            </td>
+                            <td>
+                                <button type="button"> <img src="/css/x.png" height="25" width="25" /></button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById("cancelar").addEventListener("click", function () {
+            window.location.href = "@Url.Action("Index","Login")";
+        });
+    </script>
+
+    <script>
+        document.getElementById("buscar-btn").addEventListener("click", function () {
+            var searchTerm = document.getElementById("buscar-usuario").value.toLowerCase();
+
+            // Obtén todas las filas
+            var filas = document.querySelectorAll(".user-table tbody tr");
+
+            // Oculta todas las filas
+            filas.forEach(function (fila) {
+                fila.style.display = "none";
+            });
+
+            // Muestra solo las filas que coinciden con el criterio de búsqueda
+            filas.forEach(function (fila) {
+                var textoFila = fila.innerText.toLowerCase();
+                if (textoFila.includes(searchTerm)) {
+                    fila.style.display = "";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

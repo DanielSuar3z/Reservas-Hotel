@@ -1,0 +1,138 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Trabajadores</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <link rel="stylesheet" href="~/css/VerAgenda.css">
+</head>
+
+<body>
+    <div class="container" style="margin-top: 50px">
+        <h1>AGENDA DE TRABAJADORES</h1>
+
+        <section class="search-section">
+            <label for="buscar-trabajador">Buscar Trabajador por Identificador</label>
+            <input type="text" id="buscar-trabajador" name="buscartrabajador">
+            <button type="button"> <img src="/css/lupa.png" height="25" width="25" onclick="buscartrabajador()"></button>
+        </section>
+
+        <div class="table" style="margin-top: 50px">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Identificador</th>
+                        <th>Primer Nombre</th>
+                        <th>Opción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Filas de la tabla con datos -->
+                    <tr>
+                        <td id="id"></td>
+                        <td id="nombre"></td>
+                        <td><button type="button"> <img src="/css/x.png" height="25" width="25" /></button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <form action="@Url.Action("MostrarAgenda","VerAgenda")" method="post">
+            <div class="table" style="margin-top: 50px" id="tablaagenda">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>¿Reservado? </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filas de la tabla con datos -->
+                        <tr>
+                            <td id="fecha"></td>
+                            <td id="hora"></td>
+                            <td id="reservado"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <input type="hidden" id="trabajador-seleccionado" name="trabajador-seleccionado">
+            <button type="button" class="btn cancel" form="null">Cancelar</button>
+        </form>
+        
+    </div>
+    
+
+    <script>
+        $(document).ready(function () {
+            $(".btn.cancel").click(function () {
+                window.location.href = "@Url.Action("Index", "App")";
+            });
+        });
+    </script>
+
+    <script>
+        function buscartrabajador() {
+            var cant = @((int)ViewBag.trabajador.Count);
+            var idid = document.getElementById("id");
+            var idnombre = document.getElementById("nombre");
+            var idUsuarioBuscado = document.getElementById("buscar-trabajador").value;
+            var listaTrabajadores = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.trabajador));
+            var cedula = 0;
+
+            for (var i = 0; i < cant; i++) {
+                if (listaTrabajadores[i].Id + "" == idUsuarioBuscado + "") {
+                    idid.textContent = listaTrabajadores[i].Id;
+                    idnombre.textContent = listaTrabajadores[i].Nombre1;
+
+                    // Actualizar el valor del input oculto
+                    document.getElementById("trabajador-seleccionado").value = listaTrabajadores[i].Id;
+                    cedula = listaTrabajadores[i].Id;
+
+                    break;
+                } else {
+                    idid.textContent = "No";
+                    idnombre.textContent = "Existe";
+                }
+            }
+            console.log(cedula);
+            obtenerAgenda(cedula);
+        }
+
+        function obtenerAgenda(cedula) {
+            $.ajax({
+                url: "@Url.Action("MostrarAgenda", "VerAgenda")",
+                type: "POST",
+                traditional: true,
+                data: { cedula: cedula },
+                dataType: "json",
+                success: function (result) {
+                    var tblBody = $("#tablaagenda").find("tbody");
+                    tblBody.empty();
+
+                    $.each(result, function (index, item) {
+                        var fila = '<tr>' +
+                            '<td>' + (item.fecha).substring(0, 10) + '</td>' +
+                            '<td>' + item.hora + '</td>' +
+                            '<td>' + (item.estado ? "Reservado" : "Libre") + '</td>' +
+                            '</tr>';
+                        tblBody.append(fila);
+                    });
+
+                    console.log(result);
+                },
+                error: function (xhr, status, error) {
+                    console.error(error);
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

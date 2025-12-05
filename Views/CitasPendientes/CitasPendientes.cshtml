@@ -1,0 +1,61 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citas Pendientes</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <link rel="stylesheet" href="~/css/CitasPendientes.css">
+</head>
+<body>
+    <section class="citas-pendientes-section">
+        <h2>Citas Pendientes</h2>
+        <table style="margin-top: 80px">
+            <thead>
+                <tr>
+                    <th>ID Cita</th>
+                    <th>Recurso</th>
+                    <th>Servicio</th>
+                    <th>Encargado</th>
+                    <th>Cliente</th>
+                    <th>Aprobación</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Aquí irán las filas con datos de citas pendientes -->
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+                </td>
+                <td></td>
+            </tbody>
+        </table>
+       
+    </section>
+
+    <section style="margin-top: 80px">
+        <button type="button" class="btn save-button">Guardar</button>
+        <button type="button" class="btn cancel">Volver</button>
+    </section>
+
+    <script>
+        $(document).ready(function () {
+            $(".btn.cancel").click(function () {
+                window.location.href = "@Url.Action("Index", "App")";
+            });
+        });
+    </script>
+</body>
+</html>

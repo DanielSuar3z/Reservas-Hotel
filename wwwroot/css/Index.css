@@ -1,0 +1,35 @@
+﻿/* Estilo para el cuerpo de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f1f1;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilo para la barra superior */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #b0afaf; /* Cambia el color de fondo de la barra superior */
+    padding: 10px;
+}
+
+/* Estilo para el logo */
+.logo img {
+    max-width: 75px; /* Establece el ancho máximo de la imagen */
+    height: auto; /* Ajusta automáticamente la altura para mantener la proporción */
+}
+
+
+/* Estilo para el contenido principal */
+h1, p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#myDropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+}

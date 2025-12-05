@@ -1,0 +1,104 @@
+﻿/* Estilo para el cuerpo de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f1f16f;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Estilo para el contenedor principal */
+.form-main {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 0px;
+    width: 700px; /* Aumenta el ancho del contenedor */
+    text-align: center; /* Centrar el contenido en el contenedor */
+    /* Media Query para pantallas más pequeñas */
+    @media (max-width: 600px) {
+        width: 90%; /* Ajusta el ancho para pantallas más pequeñas */
+    }
+}
+
+
+/* Estilo para el título "Crear Cuenta" */
+.box h3 {
+    font-size: 24px;
+    color: #333;
+}
+
+/* Estilo para los campos de entrada de texto */
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-control {
+    width: 90%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Estilo para el enlace "¿Olvidaste tu contraseña?" */
+.gradient-text {
+    background: linear-gradient(to right, #0da6a6, #182ba9);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-decoration: none;
+}
+
+/* Estilo para los botones */
+.btn {
+    width: 40%;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    background: linear-gradient(to right, var(--gray), var(--lead));
+}
+
+    .btn.create-account {
+        margin-top: 20px; /* Mayor separación del botón "Crear una cuenta" */
+    }
+
+    .btn:hover {
+        background-color: #0056b3;
+    }
+
+/* Estilo para el contenedor de filas y columnas */
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px; /* Agrega un espaciado vertical entre filas */
+}
+
+.col {
+    margin: 10px;
+    width: 350px;
+    display: flex;
+    flex-direction: column; /* Establece el contenido en línea */
+    justify-content: center;
+    align-items: center;
+}
+
+label {
+    text-align: left;
+}
+
+input {
+    height: 50%;
+    width: 70%;
+}
+
+select {
+    height: 50%;
+    width: 70%;
+}

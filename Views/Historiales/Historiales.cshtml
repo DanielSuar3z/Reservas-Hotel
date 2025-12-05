@@ -1,0 +1,58 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generar Historial</title>
+    <link rel="stylesheet" href="~/css/Historiales.css">
+</head>
+<body>
+    <section class="generate-history-section" style="margin-top: 150px">
+        <h2>Generar Historial</h2>
+
+        <div class="input-box">
+            <label for="parametro-historial">Parametro Historial</label>
+            <select id="parametro-historial" name="parametro-historial">
+                <option value="">Seleccionar</option>
+                <option value="por-servicio">Por Servicio</option>
+                <option value="por-cliente">Por Cliente</option>
+            </select>
+        </div>
+
+        <div id="servicio-section" class="conditional-section">
+            <label for="nombre-servicio">Ingresar nombre del servicio</label>
+            <input type="text" id="nombre-servicio" name="nombre-servicio">
+        </div>
+
+        <div id="cliente-section" class="conditional-section">
+            <label for="identificador-cliente">Ingrese el identificador del cliente</label>
+            <input type="text" id="identificador-cliente" name="identificador-cliente">
+        </div>
+
+        <button type="submit" class="btn">Generar Historial</button>
+        <button type="button" class="btn cancel">Cancelar</button>
+    </section>
+    <script>
+        document.getElementById("parametro-historial").addEventListener("change", function () {
+            var servicioSection = document.getElementById("servicio-section");
+            var clienteSection = document.getElementById("cliente-section");
+
+            if (this.value === "por-servicio") {
+                servicioSection.style.display = "block";
+                clienteSection.style.display = "none";
+            } else if (this.value === "por-cliente") {
+                servicioSection.style.display = "none";
+                clienteSection.style.display = "block";
+            } else {
+                servicioSection.style.display = "none";
+                clienteSection.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

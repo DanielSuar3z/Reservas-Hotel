@@ -1,0 +1,56 @@
+﻿/* Estilo para la sección de Generar Historial */
+.generate-history-section {
+    width: 70%;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Estilo para las cajas de entrada (combobox) */
+.input-box {
+    margin-bottom: 20px;
+}
+
+/* Estilo para los labels */
+label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* Estilo para los inputs */
+input {
+    width: 30%;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+/* Estilo para las secciones condicionales */
+.conditional-section {
+    display: none;
+}
+
+/* Estilo para los botones */
+.btn {
+    width: 20%;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    background: linear-gradient(to right, #0da6a6, #182ba9);
+    color: #fff;
+    transition: background 0.3s;
+}
+
+    .btn.cancel {
+        margin-left: 20px;
+        background: linear-gradient(to right, #ff6961, #ff8c69);
+    }
+
+    .btn:hover {
+        background: linear-gradient(to right, #0a4f4f, #141a69); /* Cambio de color al pasar el mouse */
+    }

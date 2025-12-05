@@ -1,0 +1,71 @@
+﻿/* Estilo para el cuerpo de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f1f16f;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Estilo para el contenedor principal */
+.form-main {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 400px;
+    text-align: center; /* Centrar el contenido en el contenedor */
+    /* Media Query para pantallas más pequeñas */
+    @media (max-width: 600px) {
+        width: 90%; /* Ajusta el ancho para pantallas más pequeñas */
+    }
+}
+
+/* Estilo para el título "Recuperar Cuenta" */
+.box h3 {
+    font-size: 24px;
+    color: #333;
+}
+
+/* Estilo para los campos de entrada de texto y etiquetas */
+.input-box {
+    margin-bottom: 20px;
+    text-align: center; /* Centrar el texto dentro de .input-box */
+}
+
+label {
+    display: block;
+    font-weight: bold;
+}
+
+.input-control {
+    width: 70%; /* Reducir el ancho al 70% del contenedor */
+    padding: 8px; /* Reducir el espacio interior del input */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+
+/* Estilo para los botones */
+.btn {
+    width: 40%;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    background: linear-gradient(to right, var(--gray), var(--lead));
+}
+
+    .btn.create-account {
+        margin-top: 20px; /* Mayor separación del botón "Crear una cuenta" */
+    }
+
+    .btn:hover {
+        background-color: #0056b3;
+    }

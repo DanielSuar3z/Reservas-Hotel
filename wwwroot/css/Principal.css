@@ -1,0 +1,67 @@
+﻿/* Estilo para el cuerpo de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #b0afaf;
+    margin: 0;
+    padding: 0;
+    background-image: url("~/css/fondo.jpg"); /* Ruta de la imagen */
+    background-size: cover; /* Cubre toda la página */
+    background-position: center; /* Centra la imagen en la página */
+}
+
+/* Estilo para la barra superior */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #b0afaf; /* Cambia el color de fondo de la barra superior */
+    padding: 10px;
+}
+
+/* Estilo para el logo */
+.logo img {
+    max-width: 75px; /* Establece el ancho máximo de la imagen */
+    height: auto; /* Ajusta automáticamente la altura para mantener la proporción */
+}
+
+
+/* Estilo para los botones de la barra superior */
+.buttons {
+    display: flex;
+    gap: 10px; /* Espacio entre los botones */
+}
+
+.header-button {
+    background-color: #ffffff; /* Color de fondo de los botones */
+    color: #000000; /* Color del texto de los botones */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Estilo para el botón de inicio de sesión */
+.login-button {
+    background-color: #ffffff; /* Color de fondo del botón de inicio de sesión */
+    color: #000000; /* Color del texto del botón de inicio de sesión */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Estilo para el contenido principal (imagen) */
+.content {
+    text-align: center;
+    margin-top: 0px;
+}
+
+/* Estilo para la imagen principal */
+.main-image {
+    background-image: url("~/css/fondo.jpg"); /* Ruta de la imagen */
+    background-size: cover; /* Cubre todo el espacio del div */
+    background-position: center; /* Centra la imagen en el div */
+    height: 100%; /* Resta 60px para dejar espacio para la barra superior */
+}

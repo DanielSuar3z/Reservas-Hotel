@@ -1,0 +1,259 @@
+﻿/* Estilo para el cuerpo de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f1f16f;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: flex-start; /* Cambia de 'center' a 'flex-start' */
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Estilo para el contenedor principal */
+.form-main {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 60%; /* Ajusta el ancho del contenedor */
+    margin: 0 auto; /* Centra el contenedor horizontalmente */
+    text-align: center; /* Centra el contenido en el contenedor */
+}
+
+/* Estilo para el título "Crear Cuenta" */
+.box h3 {
+    font-size: 24px;
+    color: #333;
+}
+
+/* Estilo para los campos de entrada de texto */
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-control {
+    width: 90%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Estilo para los botones */
+.btn {
+    width: 40%;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    background: linear-gradient(to right, var(--gray), var(--lead));
+}
+
+    .btn.create-account {
+        margin-top: 20px; /* Mayor separación del botón "Crear una cuenta" */
+    }
+
+    .btn:hover {
+        background-color: #0056b3;
+    }
+
+/* Estilo para el contenedor de filas y columnas */
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px; /* Agrega un espaciado vertical entre filas */
+}
+
+.col {
+    margin: 10px;
+    width: 350px;
+    display: flex;
+    flex-direction: column; /* Establece el contenido en línea */
+    justify-content: center;
+    align-items: center;
+}
+
+label {
+    text-align: left;
+}
+
+input {
+    height: 50%;
+    width: 70%;
+}
+
+select {
+    height: 50%;
+    width: 70%;
+}
+
+.user-table {
+    margin-top: 20px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+.switch-container {
+    display: flex;
+    justify-content: center;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+/* Estilo para los botones switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+/* Estilo para la sección de búsqueda */
+.search-section {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Estilo para el campo de búsqueda */
+#buscar-usuario {
+    width: 20%; /* Ajusta el ancho según tus preferencias */
+    padding: 5px;
+    margin-right: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Estilo para el botón de búsqueda */
+.search-button {
+    width: 30px;
+    height: 30px;
+    background-color: #4CAF50; /* Color verde (puedes ajustar según tu diseño) */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+}
+
+.table-container {
+    max-height: 400px; /* Ajusta según sea necesario */
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    /* ... otros estilos para la tabla ... */
+}

@@ -1,0 +1,29 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRINCIPAL</title>
+    <link rel="stylesheet" href="~/css/Principal.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="~/css/logo.png" alt="Tu Logo">
+        </div>
+        <div class="buttons">
+            <button class="header-button">Acerca de</button>
+            <button class="header-button">Ubicación</button>
+            <button class="header-button">Contactos</button>
+        </div>
+        <a href="@Url.Action("Index","Login")" class="login-button">Iniciar Sesión</a>
+    </div>
+    <div class="content">
+        <img src="~/css/fondo.jpg" alt="Imagen principal">
+    </div>
+</body>
+</html>

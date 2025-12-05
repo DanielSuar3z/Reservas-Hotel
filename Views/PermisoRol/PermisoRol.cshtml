@@ -1,0 +1,220 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles y Permisos</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <link rel="stylesheet" href="~/css/PermisoRol.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sección Izquierda -->
+        <div class="section left-section">
+            <h2>Roles</h2>
+            <div class="input-box">
+                <label for="select-rol">Seleccionar Rol</label>
+                <select id="select-rol" name="select-rol" onchange="validar()">
+                    <option>SELECCIONE</option>
+                    @foreach(RolModel i in ViewBag.rol){
+                        <option value="@i.Id">
+                            @i.Nombre
+                        </option>
+                    }
+                </select>
+            </div>
+            <table id="info-rol">
+                <tbody>
+                    <tr>
+                        <th>ID:</th>
+                        <td id="rol-id"></td>
+                    </tr>
+                    <tr>
+                        <th>Nombre:</th>
+                        <td id="rol-nombre"></td>
+                    </tr>
+                    <tr>
+                        <th>Permisos:</th>
+                        <td id="rol-permisos"></td>
+                    </tr>
+                    <tr>
+                        <th>Estado:</th>
+                        <td id="rol-estado" disabled>
+                            <label class="switch">
+                                <input type="checkbox" id="estadoCheckbox">
+                                <span class="slider"></span>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Editar:</th>
+                        <td id="rol-editar">
+                            <button type="button"> <img src="/css/lapiz.png" height="25" width="25" /></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="agregar-section">
+                <h3>Agregar Rol</h3>
+                <label for="nuevo-rol">Nombre del Rol</label>
+                <input type="text" id="nuevo-rol" name="nuevo-rol">
+                <button type="button"> <img src="/css/guardar.png" height="25" width="25" /></button>
+            </div>
+        </div>
+
+        <!-- Sección Derecha -->
+        <div class="section right-section">
+            <h2>Asignar Rol a Usuario</h2>
+            <label for="buscar-usuario">Buscar Usuario por Identificador</label>
+            <input type="number" id="buscar-usuario" name="seleccion">
+            <button type="button" onclick="buscaruser()"> <img src="/css/lupa.png" height="25" width="25"></button>
+
+            <table class="user-table" style="margin-top: 100px">
+                <thead>
+                    <tr>
+                        <th>Nombre Usuario</th>
+                        <th>Rol Usuario</th>
+                        <th>Cambiar Rol</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="Nombre"><!-- Contenido de la celda --></td>
+                        <td id="Rol"><!-- Contenido de la celda --></td>
+                        <td>
+                            <button type="button" onclick="habilitarSelect()" id="cambiar-rol" disabled> <img src="/css/lapiz.png" height="25" width="25"></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <form id="EditRol" action="@Url.Action("EditarRol","PermisoRol")" method="post">
+                <!-- Input invisible para capturar el valor -->
+                <input type="hidden" id="input-invisible" name="input-invisible">
+                <div>
+                    <select id="edit-rol" name="Edit-Rol" onchange="validar()" disabled>
+                        <option>Editar Rol</option>
+                        @foreach (RolModel i in ViewBag.rol)
+                        {
+                            <option value="@i.Id">
+                                @i.Nombre
+                            </option>
+                        }
+                    </select>
+                    <button type="submit"> <img src="/css/guardar.png" height="25" width="25"></button>
+                </div>
+
+                
+            </form>
+            
+        </div>
+        
+    </div>
+    <button type="button" class="btn cancel" form="null">Cancelar</button>
+    <script>
+        function validar() {
+            // Obtener el valor seleccionado del rol
+            var idRolSeleccionado = document.getElementById("select-rol").value;
+
+            // Obtener la lista de roles desde ViewBag (o desde donde sea que estén almacenados)
+            var listaRoles = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.rol));
+            console.log(listaRoles);
+
+            // Encontrar el rol seleccionado en la lista
+            var rolSeleccionado = listaRoles.find(function (rol) {
+                return rol.Id === parseInt(idRolSeleccionado);
+            });
+
+            // Actualizar las celdas en la tabla con los nuevos datos
+            document.getElementById("rol-id").innerText = rolSeleccionado.Id;
+            document.getElementById("rol-nombre").innerText = rolSeleccionado.Nombre;
+
+            // Actualizar la celda de estado con el nuevo botón
+            var estadoCheckbox = document.getElementById("rol-estado");
+
+            // Limpia el contenido actual
+            estadoCheckbox.innerHTML = "";
+
+            // Crea un nuevo checkbox
+            var switchCheckbox = document.createElement("label");
+            switchCheckbox.className = "switch";
+
+            var inputCheckbox = document.createElement("input");
+            inputCheckbox.type = "checkbox";
+
+            // Verifica el estado del rol y ajusta el checkbox en consecuencia
+            inputCheckbox.checked = rolSeleccionado.Estado == 1;
+            inputCheckbox.disabled = true;
+            var spanSlider = document.createElement("span");
+            spanSlider.className = "slider";
+
+            // Agrega el nuevo checkbox a la celda
+            switchCheckbox.appendChild(inputCheckbox);
+            switchCheckbox.appendChild(spanSlider);
+            estadoCheckbox.appendChild(switchCheckbox);
+
+            // Actualizar la celda de permisos con los permisos del rol
+            document.getElementById("rol-permisos").innerText = rolSeleccionado.Permisos;
+        }
+    </script>
+
+    <script>
+        function buscaruser() {
+            var cant = @((int)ViewBag.user.Count);
+            var idNombre = document.getElementById("Nombre");
+            var idRol = document.getElementById("Rol");
+            var idUsuarioBuscado = document.getElementById("buscar-usuario").value;
+            var listaUsers = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.user));
+
+            // Obtener el botón
+            var botonCambiarRol = document.getElementById("cambiar-rol");
+
+            for (var i = 0; i < cant; i++) {
+                console.log(listaUsers[i]);
+
+                if (listaUsers[i].Persona.Id + "" == idUsuarioBuscado + "") {
+
+                    idNombre.textContent = listaUsers[i].Persona.Nombre1;
+                    idRol.textContent = listaUsers[i].Rol.Nombre;
+
+                    // Activar el botón
+                    botonCambiarRol.removeAttribute("disabled");
+
+                    break;
+                } else {
+                    idNombre.textContent = "";
+                    idRol.textContent = "";
+
+                    // Desactivar el botón
+                    botonCambiarRol.setAttribute("disabled", "disabled");
+                }
+            }
+
+            // Copiar el valor al input invisible
+            var valorInput = document.getElementById("buscar-usuario").value;
+            document.getElementById("input-invisible").value = valorInput;
+        }
+
+        function habilitarSelect() {
+            // Obtener el select por su ID
+            var selectRol = document.getElementById("edit-rol");
+
+            // Habilitar el select
+            selectRol.removeAttribute("disabled");
+        }
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $(".btn.cancel").click(function () {
+                window.location.href = "@Url.Action("Index", "App")";
+            });
+        });
+    </script>
+
+</body>
+</html>

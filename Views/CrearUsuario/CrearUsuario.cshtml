@@ -1,0 +1,121 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREAR CUENTA</title>
+    <link rel="stylesheet" href="~/css/Registro.css">
+</head>
+<body>
+    <section class="form-main">
+        <div class="form-container">
+            <div class="box">
+                <h3>Crear Cuenta</h3>
+                <form action="@Url.Action("Registrar","CrearUsuario")" method="post">
+                    <div class="row">
+                        <div class="col">
+                            <label for="primer-nombre">Primer nombre*</label>
+                            <input type="text" id="primer-nombre" name="primernombre" required pattern="[A-Za-z]+" title="Ingrese solo letras">
+                        </div>
+                        <div class="col">
+                            <label for="segundo-nombre">Segundo nombre</label>
+                            <input type="text" id="segundo-nombre" name="segundonombre" pattern="[A-Za-z]+" title="Ingrese solo letras">
+                        </div>
+                        <div class="col">
+                            <label for="tipo-documento">Tipo documento</label>
+                            <select id="tipo-documento" name="tipodocumento" required>
+                                <option value="Seleccione">Seleccione</option>
+                                @foreach (String i in @ViewBag.ltd2)
+                                {
+                                    <option>
+                                        @i
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label for="numero-documento">Número de documento</label>
+                            <input type="tel" id="numero-documento" name="numerodocumento" required pattern="[0-9]+" title="Ingrese solo números">
+                        </div>
+                        <div class="col">
+                            <label for="primer-apellido">Primer apellido*</label>
+                            <input type="text" id="primer-apellido" name="primerapellido" required pattern="[A-Za-z]+" title="Ingrese solo letras">
+                        </div>
+                        <div class="col">
+                            <label for="segundo-apellido">Segundo apellido</label>
+                            <input type="text" id="segundo-apellido" name="segundoapellido" pattern="[A-Za-z]+" title="Ingrese solo letras">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label for="fecha-nacimiento">Fecha de nacimiento*</label>
+                            <input type="date" id="fecha-nacimiento" name="fechanacimiento" required>
+                        </div>
+                        <div class="col">
+                            <label for="telefono">Número de teléfono*</label>
+                            <input type="tel" id="telefono" name="telefono" required pattern="[0-9]+" title="Ingrese solo números">
+                        </div>
+                        <div class="col">
+                            <label for="genero">Género*</label>
+                            <select id="genero" name="genero">
+                                <option value="Seleccione">Seleccione</option>
+                                @foreach (String j in @ViewBag.lgp2)
+                                {
+                                    <option>
+                                        @j
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col">
+                            <label for="correo">Correo*</label>
+                            <input type="email" id="correo" name="correo" required>
+                        </div>
+                        <div class="col">
+                            <label for="contrasena">Contraseña*</label>
+                            <input type="password" id="contrasena" name="contrasena" required>
+                        </div>
+                        <div class="col">
+                            <label for="confirmar-contrasena">Confirmar contraseña*</label>
+                            <input type="password" id="confirmar-contrasena" name="confirmar-contrasena" required>
+                        </div>
+
+                    </div>
+                    <button type="submit" class="btn create-account" id="cancelar" form="null">Cancelar</button>
+                    <button type="submit" class="btn create-account">Crear</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+    <script>
+        document.getElementById("cancelar").addEventListener("click", function () {
+            window.location.href = "@Url.Action("Index","Login")";
+        });
+    </script>
+    <script>
+        // Obtiene los elementos del formulario por su id
+        const contrasena = document.getElementById("contrasena");
+        const confirmarContrasena = document.getElementById("confirmar-contrasena");
+
+        // Agrega un evento al formulario para validar la contraseña
+        document.querySelector("form").addEventListener("submit", function (event) {
+            if (contrasena.value !== confirmarContrasena.value) {
+                // Si las contraseñas no coinciden, muestra un mensaje de error y evita el envío del formulario
+                alert("Las contraseñas no coinciden.");
+                event.preventDefault();
+            }
+        });
+    </script>
+
+</body>
+</html>
+

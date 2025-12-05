@@ -1,0 +1,100 @@
+﻿/* Estilo para la sección de Citas Pendientes */
+.citas - pendientes - section {
+    width: 70%;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Estilo para la tabla */
+table {
+    width: 100 %;
+border - collapse: collapse;
+margin - top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+text - align: center;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* Estilo para los botones */
+.btn {
+    width: 120px;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-right: 10px;
+    background: linear-gradient(to right, #00bcd4, #2196F3);
+    color: #fff;
+    transition: background 0.3s;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+    .btn.cancel {
+        background: linear-gradient(to right, #ff5252, #ff8c69);
+    }
+
+    .btn:hover {
+        background: linear-gradient(to right, #007b8e, #0a4f4f);
+    }
+
+/* Estilo para los botones switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}

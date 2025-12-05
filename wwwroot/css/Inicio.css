@@ -1,0 +1,98 @@
+﻿
+/* Estilo para la barra lateral izquierda */
+.sidebar {
+    width: 250px;
+    height: 100%;
+    background-color: #333;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente */
+    align-items: center; /* Centra horizontalmente */
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar nav ul li {
+    padding: 10px;
+}
+
+.sidebar nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+
+.sidebar nav ul li ul {
+    display: none;
+    padding-left: 20px;
+}
+
+.sidebar nav ul li:hover ul {
+    display: block;
+}
+
+/* Estilo para la barra superior */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #b0afaf;
+    padding: 10px;
+}
+
+.header .logo img {
+    max-width: 75px;
+    height: auto;
+}
+
+.header .user-info {
+    display: flex;
+    align-items: center;
+    color: #000;
+}
+
+.header .user-info img {
+    max-width: 25px;
+    height: auto;
+}
+
+/* Estilo para el contenido principal */
+.content {
+    margin-left: 250px;
+    padding: 20px;
+}
+
+.welcome h1 {
+    font-size: 36px;
+    color: #333;
+}
+
+.welcome p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Estilo para ocultar las opciones de usuario por defecto */
+.user-options {
+    display: none;
+    position: absolute; 
+    top: 35px; /* Ajusta la posición vertical según tus necesidades */
+    right: 0; /* Ajusta la posición horizontal según tus necesidades */
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo para hacer que las opciones de usuario sean visibles al hacer clic en el botón del usuario */
+.user-options.visible {
+    display: block;
+}

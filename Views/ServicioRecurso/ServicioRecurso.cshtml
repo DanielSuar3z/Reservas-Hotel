@@ -1,0 +1,250 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración de Recursos y Servicios</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <link rel="stylesheet" href="~/css/ServicioRecurso.css">
+    <style>
+        /* Estilo para la sección de Configuración */
+        .config-section {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px;
+        }
+
+        /* Estilo para la sección de Recurso y Servicio */
+        .recurso-section,
+        .servicio-section {
+            width: 48%; /* Ajustar según sea necesario */
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Estilo para la sección de Tabla */
+        .table-section {
+            width: 48%; /* Ajustar según sea necesario */
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Estilo para la sección de Búsqueda */
+        .search-section {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Arriba -->
+    <div class="config-section">
+        <div class="recurso-section">
+            <form action="@Url.Action("AgregarRecurso","ServicioRecurso")" method="post">
+                <h3>Agregar Recurso</h3>
+                <div class="input-box">
+                    <label for="recurso">Número del Recurso</label>
+                    <input type="number" id="recurso" name="recurso">
+                </div>
+                <button class="btn save-button" type="submit">Guardar</button>
+            </form>
+        </div>
+
+        <div class="servicio-section">
+            <form action="@Url.Action("AgregarServicio","ServicioRecurso")" method="post">
+                <h3>Agregar Servicio</h3>
+                <div class="input-box">
+                    <label for="servicio">Nombre del Servicio</label>
+                    <input type="text" id="servicio" name="servicio">
+                </div>
+                <div class="input-box">
+                    <label for="valor">Ingresar Valor</label>
+                    <input type="text" id="valor" name="valor">
+                </div>
+                <button class="btn save-button" type="submit">Guardar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Abajo -->
+    <div class="config-section">
+        <div class="table-section">
+            <table id="tableRecurso">
+                <thead>
+                    <tr>
+                        <th>Número del Recurso</th>
+                        <th>Estado del Recurso</th>
+                        <th>Editar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (RecursoModel filarecurso in ViewBag.Recursos){
+                        <tr>
+                            <td>
+                                @filarecurso.Numero
+                            </td>
+                            <td>
+                                @if (filarecurso.Estado)
+                                {
+                                    <label class="switch">
+                                        <input id="estado@filarecurso.Numero" type="checkbox" checked disabled>
+                                        <span class="slider"></span>
+                                    </label>
+                                }
+                                else
+                                {
+                                    <label class="switch">
+                                        <input id="estado@filarecurso.Numero" type="checkbox" disabled>
+                                        <span class="slider"></span>
+                                    </label>
+                                }
+                            </td>
+
+                            <td><button type="button" onclick="activarEstado('@filarecurso.Numero')"> <img src="/css/lapiz.png" height="25" width="25" /></button></td>
+                        </tr>
+                    }
+                    
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-section">
+            <table id="tableServicio">
+                <thead>
+                    <tr>
+                        <th>Nombre del Servicio</th>
+                        <th>Valor del Servicio</th>
+                        <th>Estado del Servicio</th>
+                        <th>Recursos Asignados</th>
+                        <th>Editar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach(ServicioModel filaservicio in ViewBag.Servicios){
+                        <tr>
+                            <td>
+                                @filaservicio.Nombre
+                            </td>
+                            <td>
+                                @filaservicio.Valor
+                            </td>
+                            <td>
+                                @if (filaservicio.Estado){
+                                    <label class="switch">
+                                        <input type="checkbox" checked disabled>
+                                        <span class="slider"></span>
+                                    </label>
+                                }else
+                                {
+                                    <label class="switch">
+                                        <input type="checkbox" disabled>
+                                        <span class="slider"></span>
+                                    </label>
+                                }
+                            </td>
+                            <td></td>
+                            <td><button type="button"> <img src="/css/lapiz.png" height="25" width="25" /></button></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Búsqueda a la izquierda y a la derecha -->
+    <div class="search-section">
+        <label for="searchRecurso">Buscar recurso por número</label>
+        <input type="text" id="searchRecurso" name="searchRecurso">
+        <button type="button" onclick="buscarRecurso()"> <img src="/css/lupa.png" height="25" width="25" /></button>
+    </div>
+
+    <div class="search-section">
+        <label for="searchServicio">Buscar Servicio por nombre </label>
+        <input type="text" id="searchServicio" name="searchServicio">
+        <button type="button" onclick="buscarServicio()"> <img src="/css/lupa.png" height="25" width="25" /></button>
+    </div>
+
+    <!-- Botón de Cancelar -->
+    <div class="cancel-section">
+        <button type="button" class="btn cancel" form="null">Cancelar</button>
+    </div>
+    
+
+    <script>
+        $(document).ready(function () {
+            $(".btn.cancel").click(function () {
+                window.location.href = "@Url.Action("Index", "App")";
+            });
+        });
+    </script>
+
+    <script>
+        function buscarRecurso() {
+            var numeroRecurso = document.getElementById("searchRecurso").value.toLowerCase();
+            buscarEnTabla("tableRecurso", numeroRecurso);
+        }
+
+        function buscarServicio() {
+            var nombreServicio = document.getElementById("searchServicio").value.toLowerCase();
+            buscarEnTabla("tableServicio", nombreServicio);
+        }
+
+        function buscarEnTabla(tableId, filtro) {
+            var table = document.getElementById(tableId);
+            var rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+            for (var i = 0; i < rows.length; i++) {
+                var td = rows[i].getElementsByTagName("td")[0]; // Cambia el índice según la posición de tu dato de búsqueda
+
+                if (td) {
+                    var cellText = td.textContent || td.innerText;
+                    if (cellText.toLowerCase().indexOf(filtro) > -1) {
+                        rows[i].style.display = "";
+                    } else {
+                        rows[i].style.display = "none";
+                    }
+                }
+            }
+        }
+
+        // Esta función se ejecuta después de cargar la página
+        document.addEventListener("DOMContentLoaded", function () {
+            ordenarTablaPorNumero();
+        });
+
+        // Función para ordenar la tabla por el número del recurso
+        function ordenarTablaPorNumero() {
+            var table = document.getElementById("tableRecurso").getElementsByTagName('tbody')[0];
+            var rows = table.getElementsByTagName('tr');
+
+            var sortedRows = Array.from(rows).sort(function (a, b) {
+                var aNum = parseInt(a.cells[0].textContent);
+                var bNum = parseInt(b.cells[0].textContent);
+                return aNum - bNum;
+            });
+
+            for (var i = 0; i < sortedRows.length; i++) {
+                table.appendChild(sortedRows[i]);
+            }
+        }
+
+        function activarEstado(numeroRecurso) {
+            // Encuentra el botón de estado correspondiente por su identificador único
+            var botonEstado = document.getElementById("estado" + numeroRecurso);
+
+            // Habilita el botón de estado
+            botonEstado.disabled = false;
+        }
+
+
+
+    </script>
+</body>
+</html>

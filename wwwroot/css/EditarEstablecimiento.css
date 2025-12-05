@@ -1,0 +1,73 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f1f1;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.form-main {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 400px;
+    text-align: center;
+}
+
+.box h3 {
+    font-size: 24px;
+    color: #333;
+}
+
+.input-box {
+    margin-bottom: 15px;
+}
+
+.input-control {
+    width: 90%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.textarea-control {
+    width: 90%;
+    padding: 10px; /* Aumenté la altura del padding */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.btn {
+    width: 40%;
+    padding: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+    background: linear-gradient(to right, #0da6a6, #182ba9);
+    color: #fff;
+}
+
+    .btn.cancel {
+        margin-left: 20px;
+        background: linear-gradient(to right, #ff6961, #ff8c69);
+    }
+
+    /* Estilo para el botón "Editar" */
+    .btn.edit {
+        background: linear-gradient(to right, #4CAF50, #45a049);
+        margin-left: 20px;
+    }
+
+
+    .btn:hover {
+        background-color: #0056b3;
+    }

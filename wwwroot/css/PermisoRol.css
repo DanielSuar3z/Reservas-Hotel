@@ -1,0 +1,148 @@
+﻿/* Estilo para el contenedor principal */
+.container {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Estilo para cada sección */
+.section {
+    width: 45%;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    /* Estilo para las etiquetas "Roles" y "Permisos" */
+    .section h2 {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+/* Estilo para las cajas de entrada (combobox) */
+.input-box {
+    margin-bottom: 20px;
+}
+
+/* Estilo para los inputs */
+input {
+    width: 80%; /* Modifica el ancho según sea necesario */
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+/* Estilo para las tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+    /* Estilo específico para las celdas de la izquierda */
+    th:first-child, td:first-child {
+        width: 20%; /* Ajusta el ancho de las celdas de la izquierda */
+    }
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* Estilo para las secciones "Agregar Rol" y "Agregar Permiso" */
+.agregar-section {
+    text-align: center;
+    margin-top: 15px;
+}
+
+    .agregar-section h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+/* Estilo para los botones pequeños */
+.btn.small-btn {
+    padding: 8px;
+    font-size: 14px;
+}
+
+/* Estilo para los botones switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Estilo para la sección derecha */
+.right-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    /* Agrega este estilo para centrar los elementos verticalmente */
+    .right-section label,
+    .right-section select,
+    .right-section table,
+    .right-section .agregar-section {
+        margin-top: 20px;
+    }
+
+.btn.cancel {
+    margin-left: auto;
+    margin-right: auto;
+    background: linear-gradient(to right, #ccc, #ff8c69);
+    display: block;
+}
+
+
